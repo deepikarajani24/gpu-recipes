@@ -12,10 +12,8 @@ tasSettings:
   topologyRequest:
     kueue.x-k8s.io/podset-preferred-topology: kubernetes.io/hostname
 volumes:
-  gcsMounts:
-  - bucketName: null
-    mountPath: null
-  gcsVolumes: true
+  gcsMounts: []
+  gcsVolumes: false
   psVolumes: false
 workload:
   arguments[]: null

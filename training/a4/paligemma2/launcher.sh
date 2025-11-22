@@ -13,17 +13,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-export HF_TOKEN=
+export HF_TOKEN=<add_your_token_here>
 export PYTHONUNBUFFERED=1
 
 pip3 install \
-  transformers==4.46.3 \
-  datasets \
+  transformers==4.46.3  \
+  peft==0.7.1 \
   accelerate \
-  peft \
+  datasets \
   bitsandbytes \
   pillow \
-  tensorboard
+  tensorboard \
+  gcsfs \
+  google-auth
 
 export LD_LIBRARY_PATH="$NCCL_PLUGIN_PATH"
 ldconfig "$LD_LIBRARY_PATH"
@@ -51,6 +53,10 @@ export NVTE_UB_SOCKET_IFNAME="eth1"
 export NUM_TRAIN_EPOCHS=1
 export PER_DEVICE_TRAIN_BATCH_SIZE=8
 export GRADIENT_ACCUMULATION_STEPS=2
+# Overwrite default training configuration envs here
+export DATASET_PATH="gs://waymo-open-dataset-smaller-dimention-tess-sharded3"
+export WORKLOAD_OUTPUT_DIR="gs://deepika-paligemma/paligemma/checkpoints"
+
 
 chmod +x /app/train.sh
 
